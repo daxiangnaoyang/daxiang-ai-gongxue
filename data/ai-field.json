@@ -1,30 +1,30 @@
 {
-  "week": "2026-W38",
-  "updatedAt": "2026-09-19",
+  "week": "2026-W48",
+  "updatedAt": "2026-11-26",
   "items": [
     {
-      "source": "OpenAI",
-      "date": "2026-09-17",
-      "title": "Astra for Law：把模型能力装进专业工作流",
-      "summary": "OpenAI 发布面向法律工作的专用 AI 基础，把模型、专业检索、工作流工具与隐私治理放到同一套配置里。",
-      "try": "看你的工作里，哪些任务需要专用资料、工具连接和审核规则，而不是一个通用聊天框。",
-      "url": "https://openai.com/index/astra-for-law/"
+      "source": "Anthropic · Beta 发布",
+      "date": "2026-11-24",
+      "title": "把常用的 AI 小工具，装成桌面 App",
+      "summary": "Claude 开始在 Mac 和 Windows 测试“Install as app”：将 Artifact 装成独立窗口的小工具。功能正向各套餐分批开放，使用时仍需联网并登录 Claude，部分 Artifact 类型不支持。",
+      "try": "用虚构数据做一个报价计算器，先核对正常、空值和超出范围三种输入。有安装入口再试独立窗口，看看它是否值得留在桌面上。",
+      "url": "https://claude.com/resources/articles/install-as-app"
     },
     {
-      "source": "Google Research",
-      "date": "2026-09-17",
-      "title": "生成式 UI，让教师创建可互动的学习材料",
-      "summary": "Google Research 展示带学习设计护栏的生成式 UI，让教师生成可互动、可引导的练习，并公开 30+ 个教师审核样例。",
-      "try": "把一个课程知识点改成“先操作、再解释”的小练习。",
-      "url": "https://research.google/blog/the-future-of-practice-enabling-teachers-to-create-learning-interactives-with-generative-ui/"
+      "source": "Anthropic · 产品更新",
+      "date": "2026-11-23",
+      "title": "AI 写完代码后，谁来检查和收尾？",
+      "summary": "Claude Ship 把代码审查、修复和按团队规则审批串起来。Code Review 已正式开放，PR Steward 与 Claude Approvals 仍为 Beta；面向 Team、Enterprise 的 GitHub 仓库，使用按量计费。",
+      "try": "选一份小改动，让现有 AI 先列“哪里可能出错”，再逐项给验证方法。对照实际检查结果，记下漏报和误报，看看审查到底帮上多少忙。",
+      "url": "https://claude.com/resources/articles/introducing-claude-ship"
     },
     {
-      "source": "Anthropic",
-      "date": "2026-09-17",
-      "title": "用三类指标观察前沿 AI 研发速度",
-      "summary": "Anthropic 分享三类观察指标：AI 参与 AI 研发的程度、Agent 监督情况、计算资源如何分配。",
-      "try": "给一次 AI 实验记下提出、验证、复用三个时间点，观察流程速度，而不只记模型名字。",
-      "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development"
+      "source": "Google Workspace · 正式开放",
+      "date": "2026-11-16",
+      "title": "重复整理表格，可以直接说给脚本编辑器听",
+      "summary": "Google 宣布 Apps Script 中的 Gemini 侧栏正式开放：用自然语言生成、修改和排查脚本，并逐块接受或拒绝代码建议。面向指定付费套餐，11 月 12 日起分批推送，仍受管理员设置约束。",
+      "try": "复制一张含十行虚构订单的表格，让 AI 写脚本，把未完成订单汇总到新工作表。运行后逐行核对数量和金额，再改一条状态重跑，检查是否重复统计。",
+      "url": "https://workspaceupdates.googleblog.com/2026/11/customize-and-extend-workspace-with-apps-script.html"
     }
   ]
 }
