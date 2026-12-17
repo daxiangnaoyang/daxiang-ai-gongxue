@@ -13,7 +13,8 @@ for (const file of publicFiles) fs.copyFileSync(path.join(root,file),path.join(o
 // Preserve unrelated untracked local experiments outside the release package.
 const trackedAssets = execFileSync('git', ['ls-files', '-z', '--', 'assets'], { cwd: root }).toString().split('\0').filter(Boolean);
 const importedAssets = Object.values(JSON.parse(fs.readFileSync(path.join(root, 'data/codex-assets.json'), 'utf8'))).map(a => a.local).filter(Boolean);
-for (const asset of new Set([...trackedAssets, ...importedAssets])) {
+const homeAssets = Array.from(fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/(?:src|poster)="(assets\/[^"]+)"/g), m => m[1]);
+for (const asset of new Set([...trackedAssets, ...importedAssets, ...homeAssets])) {
   if (!asset.startsWith('assets/') || asset.includes('..')) throw new Error(`Unexpected asset path: ${asset}`);
   fs.mkdirSync(path.dirname(path.join(out, asset)), { recursive: true });
   fs.copyFileSync(path.join(root, asset), path.join(out, asset));

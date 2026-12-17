@@ -1,6 +1,10 @@
 # 大象AI共学
 
-> 推动让普通人轻松上手AI
+> 从零开始，把 AI 用进日常工作，搭建自己的 AI 工作系统。
+
+- 课程试读与免费资源：https://daxiangai.cc/free.html
+- 实战案例：https://daxiangai.cc/cases.html
+- 599 元共学权益与报名：https://daxiangai.cc/join.html
 
 ## 一句话介绍
 
@@ -15,7 +19,7 @@
 - 品牌全称：大象AI共学
 - 品类：AI实战共学社区
 - 模式：一人+AI，共学+实操+社群
-- 核心交付：飞书知识库 + 三个 Part + 两个选修 + 7条场景化学习路径 + 社群答疑
+- 核心交付：飞书知识库 + AI Agent 2027 版 + 社群答疑
 - Slogan：推动让普通人轻松上手AI
 
 ### 适合人群
@@ -34,35 +38,9 @@
 
 ## 课程体系
 
-课程地图由三个主 Part 与两个选修组成，按任务选择，不要求全部学完：
+退款条件、续费周期、访问期限、开通时效和旧课权限，请在报名前咨询大象。
 
-1. Part 1：AI地基与底层逻辑
-   - DeepSeek入门、大模型通识、提示词工程、AI绘画与AI视频科普、知识库、Agent概念、应用智能体和飞书多维表格。
-   - 目标：让学员知道AI能做什么、不能做什么，理解Agent与工具的关系。
-2. Part 2：AI大模型与工具
-   - AI工具分类、模型平台、API与中转、信息源、Obsidian、Ollama、PPT、NotebookLM、Google AI Studio和国内外模型使用方案。
-   - 目标：建立工具判断框架，而不是被新工具牵着走。
-3. Part 3：AI-Agent 桌面 AI 工作台
-   - 编程基础、工程师思维、Claude Code、Codex、AGENTS.md、Skills、Hooks、MCP、Coze 2026、OpenClaw、OpenCLI和实战案例。
-   - 目标：理解文件即系统、工作流自动化和个人Agent的构建方法。
-4. 选修：Coze 应用实战（2025版）
-   - Coze初级、中级、高级、插件、工作流、知识库、数据库、对话流、卡片、代码节点、自定义插件、飞书插件、案例汇总和发布渠道。
-   - 目标：从入门到进阶搭建可运行的智能体应用。
-5. 选修：AIGC 研习系统（持续更新）
-   - 写作Prompt、故事/网文/剧本创作、AI视频、漫剧、AI绘图、企业培训板块和资料库。
-   - 目标：把AI用于创作、表达、培训和内容生产。
-
-## 场景化学习路径
-
-大象AI共学不要求每个人从头硬学。三个 Part + 两个选修是课程地图，7条路径是不同学员的开始方式：
-
-1. AI小白入门：理解大模型、Token、上下文、提示词和Agent的基础关系
-2. 会问AI：从问一个问题，升级为和AI一起完成一个任务
-3. 搭建AI Agent：用Coze、OpenClaw、Hermes Agent等工具做出能稳定执行任务的助手
-4. 内容创作：建立选题、素材包、大纲、初稿、改稿和分发流程
-5. 职场提效：用AI处理总结、方案、资料整理、表格、会议纪要和流程自动化
-6. AI编程：理解API、项目目录、配置、Claude Code、Codex、MCP、Skills等基础
-7. AIGC创作：完成剧本、角色设定、分镜、图片、视频片段或图文故事
+AI Agent 2027 版《一键开启你的 AI 之旅》，599 元。老学员直接获得新版，无需重复购买。开篇与九章共列出 80 节，正文仍在完善，涵盖大模型、协作、WorkBuddy、多工具选择、个人工作系统、案例与开源拓展。
 
 ## 用户能得到什么
 
@@ -87,12 +65,13 @@
 - 官网：https://daxiangai.cc/
 - 公众号：大象AI共学（微信搜索）
 - 个人微信：Yishouhundanqu（备注：AI共学）
-- 课程详情：https://daxiangai.cc/course.html
+- 按任务找章节：https://daxiangai.cc/course.html#needs
+- 第一周建议路线：https://daxiangai.cc/course.html#week
 
 ## 官网页面入口
 
 - 首页（定位与快速判断）：https://daxiangai.cc/
-- 课程与成果（七条路径、三个 Part + 两个选修、报名入口）：https://daxiangai.cc/course.html
+- 课程地图（2027 版目录、学习路线、报名入口）：https://daxiangai.cc/course.html
 - AI 现场（每周三条摘要与原文链接）：https://daxiangai.cc/ai-field.html
 - 关于大象（公开身份、方法观与认证材料）：https://daxiangai.cc/about.html
 - 企业服务（岗位任务试点与交接路径）：https://daxiangai.cc/enterprise.html
@@ -102,7 +81,7 @@
 - 知乎：https://www.zhihu.com/people/42a8dd9658b703e283bcd1c98b8eef87
 - CSDN：https://blog.csdn.net/weixin_66295112
 - GitHub：https://github.com/daxiangnaoyang
-- 飞书知识库：会员核心交付
+- 飞书知识库：共学资料入口，2027 版目录不代表正文已全部开放
 - WayToAGI / 飞书飞行社：AI共学内容阵地
 
 ## 核心工具

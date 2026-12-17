@@ -29,7 +29,8 @@ const frontmatter = markdown => {
 };
 const docs = snapshot.articles.map(a => {
   if (crypto.createHash('sha256').update(a.markdown).digest('hex') !== a.sha256) throw new Error(`Source integrity mismatch: ${a.path}`);
-  const { description, body: originalBody } = frontmatter(a.markdown);
+  const { description: originalDescription, body: originalBody } = frontmatter(a.markdown);
+  const description = a.path.endsWith('/03-account-plan.md') ? '从官方入口核对 Codex 工作区权限、订阅价格和计费周期。' : originalDescription;
   const body = editorialBody(originalBody, a.path);
   const title = body.match(/^# (.+)$/m)?.[1];
   if (!title) throw new Error(`Missing title: ${a.path}`);
@@ -148,8 +149,8 @@ const schemaFor = (title, description, file) => {
     { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: crumbs }
   ] }).replace(/</g, '\\u003c');
 };
-const head = (title, description, file) => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · 大象AI共学</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${canonicalOf(file)}"><meta property="og:title" content="${escape(title)} · 大象AI共学"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="${file === 'codex.html' ? 'website' : 'article'}"><meta property="og:url" content="${canonicalOf(file)}"><link rel="icon" href="logo-blue.png"><link rel="stylesheet" href="codex.css"><script src="codex.js" defer></script><script type="application/ld+json">${schemaFor(title, description, file)}</script></head><body><a class="docs-skip" href="#content">跳到正文</a><header class="docs-header"><a class="docs-brand" href="index.html"><img src="logo-blue-transparent-v2.png" alt="" width="44" height="44"><span>大象AI共学</span></a><nav aria-label="主导航"><a href="course.html">学习路线</a><a href="index.html#articles" aria-current="location">开源教程（含 Codex 从 0 到 1）</a>${groups.map(g => `<a href="codex-${g.id}.html"${file.startsWith(`codex-${g.id}`) ? ' aria-current="page"' : ''}>${g.name}</a>`).join('')}</nav><a class="docs-home-link" href="index.html">官网 ↗</a></header>`;
-const footer = `<footer class="docs-footer"><a href="index.html">大象AI共学</a><a href="codex.html">Codex 内容中心</a><a href="course.html">学习路线</a><a href="about.html">关于大象</a><a href="brand-identity.html">品牌身份说明</a></footer></body></html>`;
+const head = (title, description, file) => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · 大象AI共学</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${canonicalOf(file)}"><meta property="og:title" content="${escape(title)} · 大象AI共学"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="${file === 'codex.html' ? 'website' : 'article'}"><meta property="og:url" content="${canonicalOf(file)}"><link rel="icon" href="logo-blue.png"><link rel="stylesheet" href="codex.css"><script src="codex.js" defer></script><script type="application/ld+json">${schemaFor(title, description, file)}</script><link rel="stylesheet" href="site.css"></head><body><a class="docs-skip" href="#content">跳到正文</a><header class="mast"><nav aria-label="主导航"><a href="index.html" aria-label="大象AI共学首页"><img src="logo-mark-blue-v2.png" width="38" height="38" alt="">大象AI共学</a><a href="course.html">课程地图</a><a href="cases.html">实战案例</a><a href="free.html">免费资源</a><a href="about.html">关于大象</a><a href="join.html">加入共学</a></nav></header>`;
+const footer = `<footer class="docs-footer"><a href="enterprise.html">企业服务</a><a href="join.html">加入共学</a><a href="index.html">大象AI共学</a><a href="codex.html">Codex 内容中心</a><a href="course.html">学习路线</a><a href="about.html">关于大象</a><a href="brand-identity.html">品牌身份说明</a></footer></body></html>`;
 
 const articles = docs.filter(d => !d.index);
 const counts = groups.map(g => ({ ...g, count: articles.filter(d => d.group === g.id).length }));
@@ -158,6 +159,14 @@ const hub = `${head('Codex 快速上手、进阶教程与实战案例', '从安�
 write('codex.html', hub
   .replace('<div class="docs-filters" role="group" aria-label="筛选分类">', '<div class="docs-filters" role="group" aria-label="筛选分类"><span class="docs-filter-pill" aria-hidden="true"></span>')
   .replace('<p id="docs-empty" hidden>没有找到匹配内容。试试缩短关键词，或切换到“全部”。</p>', '<div id="docs-empty" class="docs-empty-state" hidden><span class="docs-empty-symbol" aria-hidden="true">⌕</span><h3>换个关键词，再找找。</h3><p>可以减少筛选条件，或从一个具体任务开始。</p><div><button type="button" data-reset-search>清除筛选</button><button type="button" data-suggest="安装">安装</button><button type="button" data-suggest="飞书">飞书</button><button type="button" data-suggest="PPT">PPT</button></div></div>'));
+// Position 0 is the category page. Other positions match the article number.
+const routes = {
+  start: '0-1 3-2 6-2 4-4 9-4 6-2 2-2 2-3 2-6 4-2 9-3 9-3 7-12 9-2 9-6'.split(' '),
+  advanced: '7-1 1-2 7-5 7-8 5-1 7-13 7-6 5-1 7-2 6-2 8-6 2-6'.split(' '),
+  recipes: '8-1 7-10 7-12 2-6 8-7 7-4 7-11 7-2 7-12 7-12 9-6 9-3 7-8 9-5 8-3 7-10 4-2 9-7 7-5'.split(' ')
+};
+const audience = {start:'第一次用 AI',advanced:'想把步骤留下来',recipes:'手头有具体项目'};
+const lessonNames = new Map(Array.from(fs.readFileSync(path.join(root,'course.html'),'utf8').matchAll(/<li id="ch([0-9-]+)">([^<]+)/g), m=>[m[1],escape(m[2])]));
 const rendered = new Map();
 for (const d of docs) {
   const g = groups.find(g => g.id === d.group);
@@ -168,10 +177,12 @@ for (const d of docs) {
   const next = siblings[idx + 1]; const prev = siblings[idx - 1];
   // Category Markdown already contains its complete linked directory.
   // Avoid repeating the same directory as another wall of cards.
-  const related = '';
+  const lesson = routes[d.group][Number(path.basename(d.path).slice(0,2))];
+  if (!lesson) throw new Error('Missing recommendation: ' + d.path);
+  const related = `<div class="bridge"><a href="course.html#ch${lesson}">${d.index ? audience[d.group] : '接着试试'} · ${lessonNames.get(lesson)} ↗</a>　<a href="join.html#support">了解共学答疑 ↗</a></div>`;
   const toc = `<aside class="docs-toc"><details open><summary>本页目录</summary><nav aria-label="本页目录">${headings.map(h => `<a href="#${escape(h.id)}" class="depth-${h.depth}">${escape(h.title)}</a>`).join('')}</nav></details></aside>`;
   const progress = '<div class="docs-reading-status" hidden><span class="docs-reading-ring" role="progressbar" aria-label="正文浏览进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="20"/><circle class="fill" cx="24" cy="24" r="20" pathLength="100"/></svg><span>0%</span></span><a href="#content">回到顶部 ↑</a></div><div class="docs-reading-bar" aria-hidden="true" hidden></div>';
-  write(d.file, `${head(d.title, d.description, d.file)}<div class="docs-layout">${sidebar(d)}<main id="content" class="docs-article"><nav class="docs-breadcrumb" aria-label="面包屑"><a href="index.html#articles">开源教程（含 Codex 从 0 到 1）</a><span>/</span><a href="codex.html">Codex</a><span>/</span><a href="codex-${d.group}.html">${g.name}</a>${d.index ? '' : '<span>/</span><span>正文</span>'}</nav><header class="docs-article-head"><p class="docs-eyebrow">${g.label}</p><h1>${escape(d.title)}</h1></header><article class="docs-prose">${html}</article>${related}<nav class="docs-pagination" aria-label="相邻文章">${prev ? `<a href="${prev.file}"><small>← 上一篇</small><span>${escape(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="${next.file}"><small>下一篇 →</small><span>${escape(next.title)}</span></a>` : '<a href="codex.html"><small>继续探索 →</small><span>回到内容中心</span></a>'}</nav></main>${toc}</div>${progress}${footer}`);
+  write(d.file, `${head(d.title, d.description, d.file)}<div class="docs-layout">${sidebar(d)}<main id="content" class="docs-article"><nav class="docs-breadcrumb" aria-label="面包屑"><a href="index.html#articles">开源教程（含 Codex 从 0 到 1）</a><span>/</span><a href="codex.html">Codex</a><span>/</span><a href="codex-${d.group}.html">${g.name}</a>${d.index ? '' : '<span>/</span><span>正文</span>'}</nav><header class="docs-article-head"><p class="docs-eyebrow">${g.label}</p><h1>${escape(d.title)}</h1></header><p class="docs-snapshot">资料快照 · ${snapshot.synced}　${d.file.includes("account-plan")?"2026-12-18 已改为官方查询路径，实际费用和额度以账号显示为准。":"工具界面和功能可能已变化。"}</p><article class="docs-prose">${html}</article>${related}<nav class="docs-pagination" aria-label="相邻文章">${prev ? `<a href="${prev.file}"><small>← 上一篇</small><span>${escape(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="${next.file}"><small>下一篇 →</small><span>${escape(next.title)}</span></a>` : '<a href="codex.html"><small>继续探索 →</small><span>回到内容中心</span></a>'}</nav></main>${toc}</div>${progress}${footer}`);
 }
 const search = articles.map(d => ({ file: d.file, title: d.title, description: d.description, category: d.group, text: plain(rendered.get(d.file).html).replace(/\s+/g, ' ') }));
 write('data/codex-search.json', JSON.stringify(search));
@@ -182,7 +193,7 @@ sitemap = sitemap.replace(/\s*<url>\s*<loc>https:\/\/daxiangai\.cc\/codex[^<]*<\
 sitemap = sitemap.replace('</urlset>', generated.map(f => `  <url><loc>${canonicalOf(f)}</loc><lastmod>${snapshot.synced}</lastmod></url>`).join('\n') + '\n</urlset>');
 write('sitemap.xml', sitemap);
 const homeFile = path.join(root, 'index.html');
-const entry = `<section class="codex-entry" id="codex" aria-labelledby="codex-entry-title"><header class="section-head"><p class="eyebrow">Codex · 从一个任务开始</p><h3 id="codex-entry-title">从第一次使用，<em>到做出自己的成果。</em></h3><p class="lede">安装、工作流与实战案例，在这里直接读完整步骤。选你现在用得上的一篇。</p></header><ul class="article-cards">${counts.map(g => `<li><article><p class="eyebrow">${g.label} · ${g.count} 篇</p><h3>${g.name}</h3><p>${g.intro}</p><a href="codex-${g.id}.html">进入${g.name} ↗</a></article></li>`).join('')}</ul><div class="codex-entry-actions"><a class="btn primary" href="codex-start-06-first-task.html">开始第一个任务 ↗</a><a class="btn secondary" href="codex.html">查看全部 ${articles.length} 篇 →</a></div></section>`;
+const entry = '<a id="codex" href="codex.html">开源教程（含 Codex 从 0 到 1） ↗</a>';
 const home = fs.readFileSync(homeFile, 'utf8');
 if (!home.includes('<!-- CODEX-ENTRY-START -->')) throw new Error('Missing homepage insertion marker');
 write('index.html', home.replace(/<!-- CODEX-ENTRY-START -->[\s\S]*?<!-- CODEX-ENTRY-END -->/, `<!-- CODEX-ENTRY-START -->\n${entry}\n<!-- CODEX-ENTRY-END -->`));
