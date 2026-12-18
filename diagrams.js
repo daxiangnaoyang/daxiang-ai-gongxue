@@ -1,5 +1,5 @@
 function drawCourse(atlas,chapters,titles){
- const blue='#2358ce',mint='#90e0c6',gold='#ffda71',pink='#ffad92'
+ const blue='#1f4c7b',mint='#90e0c6',gold='#ffda71',pink='#ffad92'
  const path=(d,fill='none',stroke='#183458')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`
  const arrow=d=>`<path d="${d}" fill="none" stroke="${blue}" stroke-width="3" marker-end="url(#tip)"/>`
  const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
@@ -49,7 +49,7 @@ function drawCourse(atlas,chapters,titles){
  const stage=stages.findLastIndex(s=>i>=s[3])
  stations.forEach((b,j)=>b.setAttribute('aria-pressed',j===stage))
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- atlas.querySelector('.scene').innerHTML=`<div class="explain"><svg viewBox="0 0 530 300" role="img" aria-label="${title}"><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#2358ce"/></marker></defs>${paint()}</svg><div><small>${i?'第 '+i+' 章':'开篇'}　/　${titles[i]}</small><h2>${title}</h2><p>${copy}</p><a href="#ch${i}">查看本章全部内容 ↓</a>${i===7?'　<a href="#system">看周报流程 ↓</a>':i===8?'　<a href="cases.html">试用提示词 ↗</a>':''}</div></div><div class="links">${[...chapters[i].querySelectorAll('li')].map(li=>'<a href="#'+li.id+'">'+li.value+'　'+li.innerHTML+'</a>').join('')}</div>`
+ atlas.querySelector('.scene').innerHTML=`<div class="explain"><svg viewBox="0 0 530 300" role="img" aria-label="${title}"><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#1f4c7b"/></marker></defs>${paint()}</svg><div><small>${i?'第 '+i+' 章':'开篇'}　/　${titles[i]}</small><h2>${title}</h2><p>${copy}</p><a href="#ch${i}">查看本章全部内容 ↓</a>${i===7?'　<a href="#system">看周报流程 ↓</a>':i===8?'　<a href="cases.html">试用提示词 ↗</a>':''}</div></div><div class="links">${[...chapters[i].querySelectorAll('li')].map(li=>'<a href="#'+li.id+'">'+li.value+'　'+li.innerHTML+'</a>').join('')}</div>`
  }
  buttons.forEach((b,i)=>b.onclick=()=>render(i))
  stations.forEach((b,i)=>b.onclick=()=>{

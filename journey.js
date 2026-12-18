@@ -94,19 +94,6 @@ if(search){
  window.addEventListener('load',jump)
  document.addEventListener('click',e=>{if(e.target.closest('a')?.href===location.href)jump()})
 }
-const orbit=document.querySelector('.orbit')
-if(orbit){
- const toggle=orbit.querySelector('.spin')
- function pause(paused){
- orbit.classList.toggle('paused',paused)
- orbit.classList.toggle('play',!paused)
- toggle.textContent=paused?'▶':'Ⅱ'
- toggle.setAttribute('aria-label',paused?'开始旋转':'暂停旋转')
- }
- pause(matchMedia('(prefers-reduced-motion: reduce)').matches)
- toggle.onclick=()=>pause(!orbit.classList.contains('paused'))
-}
-
 for (const panel of all('.try')) {
  const input=panel.querySelector('textarea')
  const status=panel.querySelector('output')
