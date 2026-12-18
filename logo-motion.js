@@ -2,9 +2,6 @@
 const orbit = document.querySelector('.orbit')
 const canvas = orbit.querySelector('canvas')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const preview = ['localhost', '127.0.0.1'].includes(location.hostname)
-orbit.classList.toggle('motion-preview', preview)
-
 async function start() {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true })
   if (!gl) return
@@ -70,9 +67,8 @@ async function start() {
   let time = 0, previous = 0, frame = 0, visible = true
   let yaw = 0, goal = 0, pitch = 0, lift = 0, bank = 0, speed = 0
   let lastX, touched = -Infinity
-  const moving = () => preview || !reduced.matches
   function follow(e) {
-    if (!moving() || e.pointerType === 'touch') return
+    if (e.pointerType === 'touch') return
     const r = orbit.getBoundingClientRect()
     const x = (e.clientX-r.left)/r.width
     // Relative movement keeps the angle continuous through both poles and re-entry.
@@ -92,11 +88,11 @@ async function start() {
     frame = 0
     const dt = Math.min(.04, (now-previous)/1000)
     previous = now
-    const active = moving()
-    if (active) time += dt
+    const drift = reduced.matches ? .55 : 1
+    time += dt * drift
     const idle = Math.min(1, Math.max(0,(now-touched-350)/900))
     // Coast through side views and linger near the face. No modulo or pose reset.
-    goal += dt*idle*(.19+.8*Math.sin(yaw)**2)
+    goal += dt*drift*idle*(.19+.8*Math.sin(yaw)**2)
     const ease = 1-Math.exp(-dt*5)
     speed += (Math.max(-6,Math.min(6,(goal-yaw)*5))-speed)*ease
     yaw += speed*dt
@@ -108,10 +104,10 @@ async function start() {
       gl.viewport(0,0,size,size)
     }
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
-    gl.uniform3f(angles, active?pitch:0, active?yaw:0, active?bank:0)
+    gl.uniform3f(angles, pitch, yaw, bank)
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0)
     if (canvas.hidden) canvas.hidden = false
-    if (active) schedule()
+    schedule()
   }
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule() }).observe(orbit)
   new ResizeObserver(schedule).observe(orbit)

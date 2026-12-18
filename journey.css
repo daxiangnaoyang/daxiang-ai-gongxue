@@ -72,9 +72,15 @@ main>section{padding:66px 0;border-bottom:1px solid #dce2ed}.grid,.article-cards
 .satellite:nth-child(3) img{padding:.3cqw}
 .wheel,.satellite img{animation:revolve 38s linear infinite}
 .satellite img{animation-direction:reverse}
+/* Keep the image moving while the mesh loads or when WebGL is unavailable. */
+.float-logo:has(canvas[hidden]) img{animation:logo-fallback 6s ease-in-out infinite}
+@keyframes logo-fallback{
+ 0%,100%{transform:translateY(-50%) perspective(600px) rotateY(-26deg) rotateZ(-5deg)}
+ 50%{transform:translateY(-50%) perspective(600px) rotateY(26deg) rotateZ(5deg)}
+}
 @media(prefers-reduced-motion:reduce){
- .orbit:not(.motion-preview) :is(.wheel,.satellite img){animation-duration:120s}
- .orbit:not(.motion-preview) .float-logo,.orbit:not(.motion-preview) .float-logo::after{animation:none;transition:none}
+ .wheel,.satellite img{animation-duration:80s}
+ .float-logo,.float-logo::after{animation-duration:6.5s}
 }
 @keyframes revolve{to{transform:rotate(360deg)}}
 
