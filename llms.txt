@@ -2,7 +2,7 @@
 
 > 从零开始，把 AI 用进日常工作，搭建自己的 AI 工作系统。
 
-- 课程试读与免费资源：https://daxiangai.cc/free.html
+- 课程试读与共学资源：https://daxiangai.cc/free.html
 - 实战案例：https://daxiangai.cc/cases.html
 - 599 元共学权益与报名：https://daxiangai.cc/join.html
 
