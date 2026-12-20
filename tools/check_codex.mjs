@@ -34,7 +34,7 @@ for (const file of manifest.files) {
     if (e.name === 'script' && e.attribs.type === 'application/ld+json') {
       try { const data = JSON.parse(getText(e)); if (!data['@graph']?.some(n => n['@type'] === 'BreadcrumbList')) issues.push(`${file}: missing breadcrumb schema`); } catch { issues.push(`${file}: invalid JSON-LD`); }
     }
-    if (e.name === 'script' && e.attribs.type !== 'application/ld+json' && (e.attribs.src !== 'codex.js' || getText(e).trim())) issues.push(`${file}: unexpected script`);
+    if (e.name === 'script' && e.attribs.type !== 'application/ld+json' && ((e.attribs.src !== 'codex.js' && !(e.attribs.type === 'module' && e.attribs.src === 'logo-motion.js?v=motion4')) || getText(e).trim())) issues.push(`${file}: unexpected script`);
     const href = e.attribs?.href;
     const src = e.attribs?.src;
     for (const value of [href, src].filter(Boolean)) {

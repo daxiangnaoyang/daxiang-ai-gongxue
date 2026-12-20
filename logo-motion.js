@@ -1,13 +1,14 @@
 // The image stays visible until the first complete WebGL frame.
-const orbit = document.querySelector('.orbit')
-const canvas = orbit.querySelector('canvas')
+let meshPromise
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-async function start() {
+async function start(orbit, canvas) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true })
   if (!gl) return
-  const response = await fetch(canvas.dataset.src + new URL(import.meta.url).search)
-  if (!response.ok) throw Error('Missing logo mesh')
-  const mesh = await response.arrayBuffer()
+  meshPromise ??= fetch(canvas.dataset.src + new URL(import.meta.url).search).then(response => {
+    if (!response.ok) throw Error('Missing logo mesh')
+    return response.arrayBuffer()
+  })
+  const mesh = await meshPromise
   const vertices = new Uint32Array(mesh, 0, 1)[0]
   const indices = new Uint16Array(mesh, 4 + vertices * 12)
   const program = gl.createProgram()
@@ -70,6 +71,11 @@ async function start() {
   function follow(e) {
     if (e.pointerType === 'touch') return
     const r = orbit.getBoundingClientRect()
+    if (orbit.classList.contains('corner-elephant') &&
+        (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) {
+      if (lastX !== undefined) release()
+      return
+    }
     const x = (e.clientX-r.left)/r.width
     // Relative movement keeps the angle continuous through both poles and re-entry.
     if (lastX !== undefined) goal += (x-lastX)*Math.PI*2
@@ -78,8 +84,9 @@ async function start() {
     touched = performance.now()
   }
   function release() { lastX = undefined; touched = -Infinity }
-  orbit.addEventListener('pointermove', follow)
-  orbit.addEventListener('pointerleave', release)
+  const target = orbit.classList.contains('corner-elephant') ? document : orbit
+  target.addEventListener('pointermove', follow)
+  target.addEventListener('pointerleave', release)
   window.addEventListener('blur', release)
   function schedule() {
     if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw)
@@ -98,7 +105,8 @@ async function start() {
     yaw += speed*dt
     pitch += (lift*(1-idle)+.28*Math.sin(time*1.31)-pitch)*ease
     bank += (.15*Math.sin(time*.92)+.09*Math.tanh(speed)-bank)*ease
-    const size = Math.min(720, Math.ceil(orbit.clientWidth*.45*Math.max(2,devicePixelRatio)))
+    const width = canvas.clientWidth || orbit.clientWidth * (orbit.matches(".orbit") ? .451 : 1)
+    const size = Math.min(720, Math.ceil(width * Math.max(2, devicePixelRatio)))
     if (canvas.width !== size || canvas.height !== size) {
       canvas.width = canvas.height = size
       gl.viewport(0,0,size,size)
@@ -120,4 +128,19 @@ async function start() {
   })
   schedule()
 }
-start().catch(error => console.warn('Logo fallback', error))
+const mark = document.querySelector('.mast nav a:first-child img')
+if (mark) {
+  const badge = document.createElement('span')
+  badge.className = 'corner-elephant'
+  const mini = document.createElement('canvas')
+  mini.hidden = true
+  mini.setAttribute('aria-hidden', 'true')
+  mini.dataset.src = 'assets/models/elephant.bin'
+  badge.setAttribute('aria-hidden', 'true')
+  badge.append(mark.cloneNode(false), mini)
+  document.body.append(badge)
+}
+for (const host of document.querySelectorAll('.orbit, .corner-elephant')) {
+  const canvas = host.querySelector('canvas[data-src]')
+  if (canvas) start(host, canvas).catch(error => console.warn('Logo fallback', error))
+}

@@ -26,3 +26,21 @@ body:has(.mast) .subpage-main .page-hero,
 body:has(.mast) #main-content>.hero#top{background:radial-gradient(#ccdef5 1px,transparent 1px) 0 0/24px 24px,#edf6ff;color:#122748;border:1px solid #d5e5fa;border-radius:26px}
 body:has(.mast) .subpage-main .page-hero--mint{background:#e5f6f1}
 body:has(.mast) .subpage-main .page-hero h1,body:has(.mast) #main-content>.hero#top h1{font-family:happy;color:#122748;font-weight:400}
+
+/* One fifth of the home hero canvas at each grid breakpoint. */
+.corner-elephant{position:fixed;right:max(44px,env(safe-area-inset-right));bottom:calc(36px + env(safe-area-inset-bottom));z-index:10;pointer-events:none;width:min(4.14vw,46.47px);aspect-ratio:1;}
+@media(max-width:850px){.corner-elephant{width:min(8.118vw,46.9px)}}
+@media(max-width:680px){
+ .corner-elephant{right:max(24px,env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom))}
+ body:has(.dock) .corner-elephant{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+body:has(.docs-reading-status) .corner-elephant{bottom:calc(104px + env(safe-area-inset-bottom))}
+.corner-elephant canvas,.corner-elephant img{position:absolute;inset:0;width:100%;height:100%}
+.corner-elephant:has(canvas:not([hidden])) img{opacity:0}
+.corner-elephant::after{content:"";position:absolute;bottom:0;left:24%;width:52%;height:6%;border-radius:50%;background:#1f4c7b42;filter:blur(1.4px)}
+@media(prefers-reduced-motion:no-preference){
+ .corner-elephant canvas{animation:corner-float 3.8s ease-in-out infinite}
+ .corner-elephant::after{animation:corner-shadow 3.8s ease-in-out infinite}
+}
+@keyframes corner-float{0%,100%{transform:translateY(6.65%)}50%{transform:translateY(-6.65%)}}
+@keyframes corner-shadow{0%,100%{opacity:.95}50%{opacity:.38;transform:scaleX(.68)}}
